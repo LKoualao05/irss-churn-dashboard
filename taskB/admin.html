@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IRSS — Admin Panel</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="page-wrapper">
+
+  <!-- ── Sidebar ─────────────────────────────────────────── -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="logo-mark">IRSS v2.0</div>
+      <h1>Risk Scoring<br>System</h1>
+      <div class="tagline">User Churn Platform</div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Navigation</div>
+      <a href="index.html" class="nav-item">
+        <span class="nav-icon">◈</span><span>Overview</span>
+      </a>
+      <a href="data_scientist.html" class="nav-item">
+        <span class="nav-icon">⊞</span><span>Data Scientist</span>
+      </a>
+      <a href="dashboard.html" class="nav-item">
+        <span class="nav-icon">▦</span><span>Dashboard</span>
+      </a>
+      <a href="admin.html" class="nav-item active">
+        <span class="nav-icon">⚙</span><span>Admin Panel</span>
+      </a>
+    </nav>
+    <div class="sidebar-footer">DSCC 261 · Team 26<br>L. Koualao</div>
+  </aside>
+
+  <!-- ── Main ────────────────────────────────────────────── -->
+  <main class="main-content">
+    <div class="topbar">
+      <div class="topbar-title">Admin Panel <span>/ Full CRUD Access</span></div>
+      <div class="topbar-right">
+        <span class="badge-role" style="background:rgba(239,68,68,0.1);border-color:rgba(239,68,68,0.3);color:var(--red-alert)">Admin · Full Access</span>
+        <span class="badge-model">Model v2.0</span>
+      </div>
+    </div>
+
+    <div class="content-area">
+
+      <div class="alert alert-warn animate-in">
+        <span>⚠</span>
+        <span><strong>Restricted Panel.</strong> This page is accessible to System Administrators only. All operations write directly to the IRSS database. Proceed with care.</span>
+      </div>
+
+      <!-- ── Section Nav ─────────────────────────────────── -->
+      <div style="display:flex;gap:10px;margin-bottom:28px;flex-wrap:wrap" class="animate-in">
+        <a href="#user-mgmt"    class="btn btn-secondary">👤 User Management</a>
+        <a href="#event-entry"  class="btn btn-secondary">📝 Event Log Entry</a>
+        <a href="#snapshot"     class="btn btn-secondary">📸 Engagement Snapshot</a>
+        <a href="#model-mgmt"   class="btn btn-secondary">🤖 Model Management</a>
+        <a href="#exp-assign"   class="btn btn-secondary">🧪 Experiment Assignment</a>
+        <a href="#session-browser" class="btn btn-secondary">🕐 Session Browser</a>
+        <a href="#delete-zone"  class="btn btn-danger">🗑 Delete User</a>
+      </div>
+
+      <!-- ════════════════════════════════════════════════ -->
+      <!-- 1. USER MANAGEMENT                              -->
+      <!-- ════════════════════════════════════════════════ -->
+      <div id="user-mgmt" class="section-header animate-in">
+        <h2>👤 User Management</h2>
+        <p>INSERT new users or UPDATE existing subscription tiers. Writes to the <code style="font-family:var(--font-mono);color:var(--teal);font-size:12px">USER</code> table.</p>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px" class="animate-in delay-1">
+        <!-- Insert User -->
+        <div class="panel">
+          <div class="panel-header">
+            <span class="panel-icon">➕</span>
+            <h3>Insert New User</h3>
+          </div>
+          <div class="panel-body">
+            <form id="add-user-form">
+              <div class="form-group">
+                <label class="form-label" for="new-country">Country</label>
+                <input class="form-input" type="text" id="new-country" placeholder="e.g. United States" />
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="new-device">Device Type</label>
+                  <select class="form-select" id="new-device">
+                    <option value="">Select device</option>
+                    <option>mobile</option>
+                    <option>desktop</option>
+                    <option>tablet</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="new-sub">Subscription</label>
+                  <select class="form-select" id="new-sub">
+                    <option value="">Select tier</option>
+                    <option>free</option>
+                    <option>basic</option>
+                    <option>premium</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="new-channel">Acquisition Channel</label>
+                  <select class="form-select" id="new-channel">
+                    <option value="">Select channel</option>
+                    <option>organic</option>
+                    <option>paid</option>
+                    <option>referral</option>
+                    <option>social</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="new-signup">Signup Date</label>
+                  <input class="form-input" type="text" id="new-signup" placeholder="YYYY-MM-DD" />
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">Insert User →</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Update Subscription -->
+        <div class="panel">
+          <div class="panel-header">
+            <span class="panel-icon">✏️</span>
+            <h3>Update Subscription Tier</h3>
+          </div>
+          <div class="panel-body">
+            <form id="update-sub-form">
+              <div class="form-group">
+                <label class="form-label" for="upd-uid">User ID</label>
+                <input class="form-input" type="number" id="upd-uid" placeholder="e.g. 42" min="1" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="upd-sub">New Subscription Tier</label>
+                <select class="form-select" id="upd-sub">
+                  <option value="">Select tier</option>
+                  <option>free</option>
+                  <option>basic</option>
+                  <option>premium</option>
+                </select>
+              </div>
+              <div class="alert alert-info" style="margin-top:8px;margin-bottom:16px;font-size:12px">
+                <span>ℹ</span>
+                <span>SQL: <code style="font-family:var(--font-mono);color:var(--teal)">UPDATE USER SET subscription_type = ? WHERE user_id = ?</code></span>
+              </div>
+              <button type="submit" class="btn btn-amber" style="width:100%;justify-content:center" id="update-sub-btn">Update Subscription →</button>
+            </form>
+
+            <!-- Lookup current user info -->
+            <hr style="border-color:var(--border);margin:20px 0" />
+            <div style="font-family:var(--font-mono);font-size:10.5px;color:var(--text-muted);letter-spacing:0.1em;margin-bottom:10px">CURRENT USER TABLE — SAMPLE</div>
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr><th>ID</th><th>Country</th><th>Device</th><th>Tier</th><th>Signup</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td class="mono">1</td><td>United States</td><td>mobile</td><td>free</td><td class="mono">2023-01-05</td></tr>
+                  <tr><td class="mono">2</td><td>Canada</td><td>desktop</td><td>premium</td><td class="mono">2023-01-12</td></tr>
+                  <tr><td class="mono">5</td><td>France</td><td>desktop</td><td>premium</td><td class="mono">2023-01-28</td></tr>
+                  <tr><td class="mono">21</td><td>United States</td><td>desktop</td><td>premium</td><td class="mono">2023-05-01</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <hr class="section-divider" />
+
+      <!-- ════════════════════════════════════════════════ -->
+      <!-- 2. EVENT LOG ENTRY                              -->
+      <!-- ════════════════════════════════════════════════ -->
+      <div id="event-entry" class="section-header animate-in">
+        <h2>📝 Event Log Entry</h2>
+        <p>Manually INSERT events into the <code style="font-family:var(--font-mono);color:var(--teal);font-size:12px">EVENT_LOG</code> table. Typically automated via the platform SDK.</p>
+      </div>
+
+      <div class="panel animate-in delay-1">
+        <div class="panel-header">
+          <span class="panel-icon">📋</span>
+          <h3>Submit Event</h3>
+        </div>
+        <div class="panel-body">
+          <form id="event-log-form">
+            <div class="form-row three">
+              <div class="form-group">
+                <label class="form-label" for="ev-user-id">User ID</label>
+                <input class="form-input" type="number" id="ev-user-id" placeholder="e.g. 7" min="1" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="ev-session-id">Session ID</label>
+                <input class="form-input" type="number" id="ev-session-id" placeholder="e.g. 18" min="1" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="ev-type">Event Type</label>
+                <select class="form-select" id="ev-type">
+                  <option value="">Select type</option>
+                  <option>page_view</option>
+                  <option>click</option>
+                  <option>like</option>
+                  <option>share</option>
+                  <option>purchase</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="ev-timestamp">Event Timestamp</label>
+                <input class="form-input" type="datetime-local" id="ev-timestamp" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="ev-value">Event Value (optional — for purchases)</label>
+                <input class="form-input" type="number" id="ev-value" placeholder="e.g. 29.99" step="0.01" min="0" />
+              </div>
+            </div>
+            <div class="alert alert-info" style="font-size:12px;margin-bottom:14px">
+              <span>ℹ</span>
+              <span>SQL: <code style="font-family:var(--font-mono);color:var(--teal)">INSERT INTO EVENT_LOG (session_id, user_id, event_type, event_timestamp, event_value) VALUES (?, ?, ?, ?, ?)</code></span>
+            </div>
+            <button type="submit" class="btn btn-primary">Submit Event →</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="panel animate-in delay-2" style="margin-top:20px">
+        <div class="panel-header">
+          <span class="panel-icon">📄</span>
+          <h3>Recent EVENT_LOG Records</h3>
+        </div>
+        <div class="panel-body" style="padding:0">
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr><th>Event ID</th><th>Session ID</th><th>User ID</th><th>Event Type</th><th>Timestamp</th><th>Value</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="mono">1</td><td class="mono">1</td><td class="mono">1</td><td><span class="badge">page_view</span></td><td class="mono">2024-01-02 08:15:30</td><td class="mono">—</td></tr>
+                <tr><td class="mono">2</td><td class="mono">1</td><td class="mono">1</td><td><span class="badge">click</span></td><td class="mono">2024-01-02 08:18:00</td><td class="mono">—</td></tr>
+                <tr><td class="mono">3</td><td class="mono">1</td><td class="mono">1</td><td><span class="badge">like</span></td><td class="mono">2024-01-02 08:22:00</td><td class="mono">—</td></tr>
+                <tr><td class="mono">4</td><td class="mono">1</td><td class="mono">1</td><td><span class="badge">share</span></td><td class="mono">2024-01-02 08:30:00</td><td class="mono">—</td></tr>
+                <tr><td class="mono">5</td><td class="mono">1</td><td class="mono">1</td><td><span class="badge badge-retained">purchase</span></td><td class="mono">2024-01-02 08:40:00</td><td class="mono" style="color:var(--green-ok)">$29.99</td></tr>
+                <tr><td class="mono">6</td><td class="mono">2</td><td class="mono">1</td><td><span class="badge">page_view</span></td><td class="mono">2024-01-05 19:30:30</td><td class="mono">—</td></tr>
+                <tr><td class="mono">7</td><td class="mono">2</td><td class="mono">1</td><td><span class="badge">click</span></td><td class="mono">2024-01-05 19:35:00</td><td class="mono">—</td></tr>
+                <tr><td class="mono">8</td><td class="mono">2</td><td class="mono">1</td><td><span class="badge">like</span></td><td class="mono">2024-01-05 19:45:00</td><td class="mono">—</td></tr>
+                <tr><td class="mono">9</td><td class="mono">2</td><td class="mono">1</td><td><span class="badge">page_view</span></td><td class="mono">2024-01-05 19:55:00</td><td class="mono">—</td></tr>
+                <tr><td class="mono">10</td><td class="mono">2</td><td class="mono">1</td><td><span class="badge badge-retained">purchase</span></td><td class="mono">2024-01-05 20:05:00</td><td class="mono" style="color:var(--green-ok)">$49.99</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="padding:12px 20px;font-size:12px;color:var(--text-muted);font-family:var(--font-mono);border-top:1px solid var(--border)">Showing 10 of 327 records · SQL: SELECT * FROM EVENT_LOG ORDER BY event_timestamp DESC LIMIT 10</p>
+        </div>
+      </div>
+
+      <hr class="section-divider" />
+
+      <!-- ════════════════════════════════════════════════ -->
+      <!-- 3. ENGAGEMENT SNAPSHOT                         -->
+      <!-- ════════════════════════════════════════════════ -->
+      <div id="snapshot" class="section-header animate-in">
+        <h2>📸 Update Engagement Snapshot</h2>
+        <p>INSERT or UPDATE a 30-day engagement snapshot for a user in the <code style="font-family:var(--font-mono);color:var(--teal);font-size:12px">ENGAGEMENT_SNAPSHOT</code> table.</p>
+      </div>
+
+      <div class="panel animate-in delay-1">
+        <div class="panel-header">
+          <span class="panel-icon">📊</span>
+          <h3>Save Snapshot</h3>
+        </div>
+        <div class="panel-body">
+          <form id="snapshot-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="snap-uid">User ID</label>
+                <input class="form-input" type="number" id="snap-uid" placeholder="e.g. 14" min="1" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="snap-date">Snapshot Date</label>
+                <input class="form-input" type="text" id="snap-date" placeholder="YYYY-MM-DD" />
+              </div>
+            </div>
+            <div class="form-row three">
+              <div class="form-group">
+                <label class="form-label" for="snap-sessions">Sessions (Last 30d)</label>
+                <input class="form-input" type="number" id="snap-sessions" placeholder="e.g. 4" min="0" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="snap-avg-dur">Avg Session Duration (min)</label>
+                <input class="form-input" type="number" id="snap-avg-dur" placeholder="e.g. 42.5" step="0.1" min="0" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="snap-events">Total Events (Last 30d)</label>
+                <input class="form-input" type="number" id="snap-events" placeholder="e.g. 17" min="0" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="snap-purch">Purchases (Last 30d)</label>
+                <input class="form-input" type="number" id="snap-purch" placeholder="e.g. 2" min="0" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="snap-score">Engagement Score (0–100)</label>
+                <input class="form-input" type="number" id="snap-score" placeholder="e.g. 68.3" step="0.1" min="0" max="100" />
+              </div>
+            </div>
+            <div class="alert alert-info" style="font-size:12px;margin-bottom:14px">
+              <span>ℹ</span>
+              <span>SQL: <code style="font-family:var(--font-mono);color:var(--teal)">INSERT INTO ENGAGEMENT_SNAPSHOT ... ON DUPLICATE KEY UPDATE ...</code> (upsert on unique key user_id + snapshot_date)</span>
+            </div>
+            <button type="submit" class="btn btn-primary">Save Snapshot →</button>
+          </form>
+        </div>
+      </div>
+
+      <hr class="section-divider" />
+
+      <!-- ════════════════════════════════════════════════ -->
+      <!-- 4. MODEL MANAGEMENT                            -->
+      <!-- ════════════════════════════════════════════════ -->
+      <div id="model-mgmt" class="section-header animate-in">
+        <h2>🤖 Model Management</h2>
+        <p>View prediction history, log new model runs, and activate model versions in <code style="font-family:var(--font-mono);color:var(--teal);font-size:12px">MODEL_PREDICTION</code>.</p>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px" class="animate-in delay-1">
+        <div class="panel">
+          <div class="panel-header">
+            <span class="panel-icon">🔄</span>
+            <h3>Active Model Status</h3>
+          </div>
+          <div class="panel-body">
+            <div class="metric-row">
+              <span class="metric-name">Current Active Version</span>
+              <span class="metric-val" id="model-version">v2.0</span>
+            </div>
+            <div class="metric-row">
+              <span class="metric-name">Last Run Date</span>
+              <span class="metric-val" id="model-last-run">2024-03-01</span>
+            </div>
+            <div class="metric-row">
+              <span class="metric-name">Users Scored (v2.0)</span>
+              <span class="metric-val" id="model-scored">24</span>
+            </div>
+            <div class="metric-row">
+              <span class="metric-name">High-Risk Flagged (&gt;0.70)</span>
+              <span class="metric-val" style="color:var(--red-alert)" id="model-high-risk">15</span>
+            </div>
+            <div class="metric-row">
+              <span class="metric-name">ROC-AUC</span>
+              <span class="metric-val">0.842</span>
+            </div>
+            <hr style="border-color:var(--border);margin:16px 0" />
+            <div style="display:flex;gap:10px">
+              <button class="btn btn-primary" onclick="showToast('Model v2.0 is already active','info')">Activate v2.0</button>
+              <button class="btn btn-secondary" onclick="showToast('Running batch prediction for all users...','info')">Run Batch Prediction</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <span class="panel-icon">📤</span>
+            <h3>Log New Prediction</h3>
+          </div>
+          <div class="panel-body">
+            <form id="prediction-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="pred-uid">User ID</label>
+                  <input class="form-input" type="number" id="pred-uid" placeholder="e.g. 15" min="1" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="pred-date">Prediction Date</label>
+                  <input class="form-input" type="text" id="pred-date" placeholder="YYYY-MM-DD" />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="pred-prob">Predicted Probability</label>
+                  <input class="form-input" type="number" id="pred-prob" placeholder="0.0 – 1.0" step="0.001" min="0" max="1" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="pred-version">Model Version</label>
+                  <select class="form-select" id="pred-version">
+                    <option>v1.0</option>
+                    <option selected>v2.0</option>
+                  </select>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">Log Prediction →</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <hr class="section-divider" />
+
+      <!-- ════════════════════════════════════════════════ -->
+      <!-- 5. EXPERIMENT ASSIGNMENT                       -->
+      <!-- ════════════════════════════════════════════════ -->
+      <div id="exp-assign" class="section-header animate-in">
+        <h2>🧪 Experiment Assignment</h2>
+        <p>Assign users to A/B experiment groups. Writes to <code style="font-family:var(--font-mono);color:var(--teal);font-size:12px">EXPERIMENT_ASSIGNMENT</code>.</p>
+      </div>
+
+      <div class="panel animate-in delay-1">
+        <div class="panel-header">
+          <span class="panel-icon">🧫</span>
+          <h3>Assign User to Experiment</h3>
+        </div>
+        <div class="panel-body">
+          <form id="exp-form">
+            <div class="form-row three">
+              <div class="form-group">
+                <label class="form-label" for="exp-uid">User ID</label>
+                <input class="form-input" type="number" id="exp-uid" placeholder="e.g. 55" min="1" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="exp-id">Experiment ID</label>
+                <input class="form-input" type="number" id="exp-id" placeholder="e.g. 3" min="1" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="exp-group">Group</label>
+                <select class="form-select" id="exp-group">
+                  <option value="">Select group</option>
+                  <option>control</option>
+                  <option>treatment_A</option>
+                  <option>treatment_B</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="exp-date">Assignment Date</label>
+              <input class="form-input" type="text" id="exp-date" placeholder="YYYY-MM-DD" style="max-width:260px" />
+            </div>
+            <button type="submit" class="btn btn-primary">Assign User →</button>
+          </form>
+
+          <!-- Active experiments table -->
+          <hr style="border-color:var(--border);margin:20px 0" />
+          <div style="font-family:var(--font-mono);font-size:10.5px;color:var(--text-muted);letter-spacing:0.1em;margin-bottom:10px">ACTIVE EXPERIMENTS</div>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr><th>Exp ID</th><th>Name</th><th>Groups</th><th>Users Enrolled</th><th>Start Date</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="mono">1</td>
+                  <td>Retention Notification Test</td>
+                  <td>
+                    <span class="badge badge-control">control</span>
+                    <span class="badge badge-treat" style="margin-left:4px">treatment_A</span>
+                    <span class="badge badge-treat" style="margin-left:4px">treatment_B</span>
+                  </td>
+                  <td class="mono">15</td>
+                  <td class="mono">2024-01-15</td>
+                </tr>
+                <tr>
+                  <td class="mono">2</td>
+                  <td>Discount Coupon for At-Risk Users</td>
+                  <td>
+                    <span class="badge badge-control">control</span>
+                    <span class="badge badge-treat" style="margin-left:4px">treatment_A</span>
+                  </td>
+                  <td class="mono">15</td>
+                  <td class="mono">2024-02-01</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ════════════════════════════════════════════════ -->
+      <!-- 5.5 SESSION BROWSER                           -->
+      <!-- ════════════════════════════════════════════════ -->
+      <div id="session-browser" class="section-header animate-in">
+        <h2>🕐 Session Browser</h2>
+        <p>View SESSION records. Sessions are created automatically by the platform SDK on user login.</p>
+      </div>
+
+      <div class="panel animate-in delay-1">
+        <div class="panel-header">
+          <span class="panel-icon">📋</span>
+          <h3>SESSION Table Records</h3>
+        </div>
+        <div class="panel-body" style="padding:0">
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr><th>Session ID</th><th>User ID</th><th>Session Start</th><th>Session End</th><th>Duration (min)</th><th>Device OS</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="mono">1</td><td class="mono">1</td><td class="mono">2024-01-02 08:15</td><td class="mono">2024-01-02 08:47</td><td class="mono">32.0</td><td>iOS</td></tr>
+                <tr><td class="mono">2</td><td class="mono">1</td><td class="mono">2024-01-05 19:30</td><td class="mono">2024-01-05 20:15</td><td class="mono">45.0</td><td>iOS</td></tr>
+                <tr><td class="mono">3</td><td class="mono">1</td><td class="mono">2024-01-10 12:00</td><td class="mono">2024-01-10 12:22</td><td class="mono">22.0</td><td>iOS</td></tr>
+                <tr><td class="mono">4</td><td class="mono">1</td><td class="mono">2024-01-15 09:05</td><td class="mono">2024-01-15 09:50</td><td class="mono">45.0</td><td>iOS</td></tr>
+                <tr><td class="mono">5</td><td class="mono">2</td><td class="mono">2024-01-03 10:00</td><td class="mono">2024-01-03 11:30</td><td class="mono">90.0</td><td>Windows</td></tr>
+                <tr><td class="mono">6</td><td class="mono">2</td><td class="mono">2024-01-08 14:00</td><td class="mono">2024-01-08 15:45</td><td class="mono">105.0</td><td>Windows</td></tr>
+                <tr><td class="mono">7</td><td class="mono">2</td><td class="mono">2024-01-13 09:30</td><td class="mono">2024-01-13 10:00</td><td class="mono">30.0</td><td>Windows</td></tr>
+                <tr><td class="mono">8</td><td class="mono">3</td><td class="mono">2024-01-04 07:45</td><td class="mono">2024-01-04 08:10</td><td class="mono">25.0</td><td>Android</td></tr>
+                <tr><td class="mono">9</td><td class="mono">3</td><td class="mono">2024-01-09 18:00</td><td class="mono">2024-01-09 18:40</td><td class="mono">40.0</td><td>Android</td></tr>
+                <tr><td class="mono">10</td><td class="mono">4</td><td class="mono">2024-01-05 11:00</td><td class="mono">2024-01-05 11:20</td><td class="mono">20.0</td><td>iPadOS</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="padding:12px 20px;font-size:12px;color:var(--text-muted);font-family:var(--font-mono);border-top:1px solid var(--border)">Showing 10 of 104 records · SQL: SELECT * FROM SESSION ORDER BY session_id LIMIT 10</p>
+        </div>
+      </div>
+
+      <hr class="section-divider" />
+
+      <!-- ════════════════════════════════════════════════ -->
+      <!-- 6. DELETE ZONE                                 -->
+      <!-- ════════════════════════════════════════════════ -->
+      <div id="delete-zone" class="section-header animate-in">
+        <h2 style="color:var(--red-alert)">🗑 Delete User</h2>
+        <p>Permanently DELETE a user. This cascades and removes all associated SESSION, EVENT_LOG, ENGAGEMENT_SNAPSHOT, CHURN_LABEL, MODEL_PREDICTION, and EXPERIMENT_ASSIGNMENT records.</p>
+      </div>
+
+      <div class="panel animate-in delay-1" style="border-color:rgba(239,68,68,0.3)">
+        <div class="panel-header" style="border-color:rgba(239,68,68,0.2)">
+          <span class="panel-icon">⚠️</span>
+          <h3 style="color:var(--red-alert)">Danger Zone — Irreversible Action</h3>
+        </div>
+        <div class="panel-body">
+          <div class="alert alert-error" style="margin-bottom:20px">
+            <span>✗</span>
+            <span><strong>Warning:</strong> Deleting a user cascades to all 6 dependent tables via ON DELETE CASCADE. This action cannot be undone. Always confirm the user ID before proceeding.</span>
+          </div>
+          <div style="display:flex;align-items:flex-end;gap:12px;max-width:420px">
+            <div class="form-group" style="flex:1;margin:0">
+              <label class="form-label" for="del-uid">User ID to Delete</label>
+              <input class="form-input" type="number" id="del-uid" placeholder="e.g. 42" min="1"
+                style="border-color:rgba(239,68,68,0.3)" />
+            </div>
+            <button class="btn btn-danger" id="delete-user-btn">Delete User</button>
+          </div>
+          <p style="font-size:12px;color:var(--text-muted);margin-top:10px;font-family:var(--font-mono)">
+            SQL: DELETE FROM USER WHERE user_id = ? — cascades to SESSION, EVENT_LOG, ENGAGEMENT_SNAPSHOT, CHURN_LABEL, MODEL_PREDICTION, EXPERIMENT_ASSIGNMENT
+          </p>
+        </div>
+      </div>
+
+    </div><!-- /content-area -->
+  </main>
+</div>
+
+<script src="validation.js"></script>
+<script>
+/* ── Admin API integration ──────────────────────────── */
+
+function apiPost(endpoint, data) {
+  return fetch('api/' + endpoint, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data),
+  }).then(r => r.json());
+}
+
+/* Insert User */
+(function wireAddUser() {
+  const form = document.getElementById('add-user-form');
+  if (!form) return;
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const data = {
+      action:             'insert',
+      country:            document.getElementById('new-country').value.trim(),
+      device_type:        document.getElementById('new-device').value,
+      subscription_type:  document.getElementById('new-sub').value,
+      acquisition_channel:document.getElementById('new-channel').value,
+      signup_date:        document.getElementById('new-signup').value.trim(),
+    };
+    if (!data.country || !data.device_type || !data.subscription_type || !data.signup_date) {
+      showToast('Please fill in all required fields.', 'error'); return;
+    }
+    apiPost('admin_users.php', data)
+      .then(r => r.error ? showToast(r.error, 'error') : showToast(r.message, 'success'))
+      .catch(() => showToast('Network error — check that the PHP server is running.', 'error'));
+  });
+})();
+
+/* Update Subscription */
+(function wireUpdateSub() {
+  const form = document.getElementById('update-sub-form');
+  if (!form) return;
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const uid = document.getElementById('upd-uid').value;
+    const sub = document.getElementById('upd-sub').value;
+    if (!uid || !sub) { showToast('Enter a User ID and select a tier.', 'error'); return; }
+    apiPost('admin_users.php', { action: 'update_subscription', user_id: uid, subscription_type: sub })
+      .then(r => r.error ? showToast(r.error, 'error') : showToast(r.message, 'success'))
+      .catch(() => showToast('Network error.', 'error'));
+  });
+})();
+
+/* Submit Event */
+(function wireEventForm() {
+  const form = document.getElementById('event-log-form');
+  if (!form) return;
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const ts = document.getElementById('ev-timestamp').value;
+    const data = {
+      user_id:         document.getElementById('ev-user-id').value,
+      session_id:      document.getElementById('ev-session-id').value,
+      event_type:      document.getElementById('ev-type').value,
+      event_timestamp: ts.replace('T', ' '),
+      event_value:     document.getElementById('ev-value').value,
+    };
+    if (!data.user_id || !data.session_id || !data.event_type || !data.event_timestamp) {
+      showToast('Fill in User ID, Session ID, Event Type, and Timestamp.', 'error'); return;
+    }
+    apiPost('admin_events.php', data)
+      .then(r => r.error ? showToast(r.error, 'error') : showToast(r.message, 'success'))
+      .catch(() => showToast('Network error.', 'error'));
+  });
+})();
+
+/* Save Snapshot */
+(function wireSnapshotForm() {
+  const form = document.getElementById('snapshot-form');
+  if (!form) return;
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const data = {
+      user_id:              document.getElementById('snap-uid').value,
+      snapshot_date:        document.getElementById('snap-date').value,
+      sessions_last_30d:    document.getElementById('snap-sessions').value,
+      avg_session_duration: document.getElementById('snap-avg-dur').value,
+      total_events_last_30d:document.getElementById('snap-events').value,
+      purchases_last_30d:   document.getElementById('snap-purch').value,
+      engagement_score:     document.getElementById('snap-score').value,
+    };
+    for (const [k, v] of Object.entries(data)) {
+      if (v === '' || v === null) { showToast('All snapshot fields are required.', 'error'); return; }
+    }
+    apiPost('admin_snapshots.php', data)
+      .then(r => r.error ? showToast(r.error, 'error') : showToast(r.message, 'success'))
+      .catch(() => showToast('Network error.', 'error'));
+  });
+})();
+
+/* Log Prediction */
+(function wirePredictionForm() {
+  const form = document.getElementById('prediction-form');
+  if (!form) return;
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const data = {
+      user_id:               document.getElementById('pred-uid').value,
+      prediction_date:       document.getElementById('pred-date').value,
+      predicted_probability: document.getElementById('pred-prob').value,
+      model_version:         document.getElementById('pred-version').value,
+    };
+    if (!data.user_id || !data.prediction_date || data.predicted_probability === '') {
+      showToast('Fill in User ID, Date, and Probability.', 'error'); return;
+    }
+    apiPost('admin_predictions.php', data)
+      .then(r => r.error ? showToast(r.error, 'error') : showToast(r.message, 'success'))
+      .catch(() => showToast('Network error.', 'error'));
+  });
+})();
+
+/* Assign Experiment */
+(function wireExpForm() {
+  const form = document.getElementById('exp-form');
+  if (!form) return;
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const data = {
+      user_id:         document.getElementById('exp-uid').value,
+      experiment_id:   document.getElementById('exp-id').value,
+      experiment_group:document.getElementById('exp-group').value,
+      assignment_date: document.getElementById('exp-date').value,
+    };
+    if (!data.user_id || !data.experiment_id || !data.experiment_group || !data.assignment_date) {
+      showToast('All experiment fields are required.', 'error'); return;
+    }
+    apiPost('admin_experiments.php', data)
+      .then(r => r.error ? showToast(r.error, 'error') : showToast(r.message, 'success'))
+      .catch(() => showToast('Network error.', 'error'));
+  });
+})();
+
+/* Delete User */
+(function wireDeleteUser() {
+  const btn = document.getElementById('delete-user-btn');
+  if (!btn) return;
+  btn.addEventListener('click', () => {
+    const uid = document.getElementById('del-uid').value;
+    if (!uid || isNaN(uid)) { showToast('Enter a valid User ID.', 'error'); return; }
+    if (!confirm('Delete User #' + uid + ' and all their data? This cannot be undone.')) return;
+    apiPost('admin_users.php', { action: 'delete', user_id: uid })
+      .then(r => r.error ? showToast(r.error, 'error') : showToast(r.message, 'error'))
+      .catch(() => showToast('Network error.', 'error'));
+  });
+})();
+
+/* Load model status from API */
+(function loadModelStatus() {
+  fetch('api/admin_predictions.php')
+    .then(r => r.ok ? r.json() : Promise.reject())
+    .then(d => {
+      const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+      set('model-version',   d.active_version);
+      set('model-last-run',  d.last_run_date);
+      set('model-scored',    d.users_scored);
+      set('model-high-risk', d.high_risk_count);
+    })
+    .catch(() => {});
+})();
+</script>
+</body>
+</html>

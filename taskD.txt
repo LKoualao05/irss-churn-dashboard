@@ -1,0 +1,124 @@
+IRSS Web Application - Task D
+==============================
+Project: Interpretable Risk Scoring System (IRSS)
+Course:  DSCC 261 - Database Systems, Milestone 3
+Author:  Lemuel Koualao (lkoualao@u.rochester.edu)
+Team:    26
+
+---------------------------------------------
+Betaweb Server Address
+---------------------------------------------
+
+http://betaweb.csug.rochester.edu/~lkoualao/irss/index.html
+
+(Note: The application is deployed on the University of
+Rochester Betaweb server under the student account lkoualao.
+If the server is unavailable, the local HTML files in taskB/
+can be opened directly in a browser for demonstration.)
+
+---------------------------------------------
+Web Interface Overview
+---------------------------------------------
+
+The IRSS web application consists of four pages. Each page
+enforces role-based access to database operations.
+
+1. index.html — Homepage / Platform Summary
+   URL: /irss/index.html
+   Description:
+     The landing page showing a platform-wide overview of
+     churn metrics for the last 30 days. Displays active
+     user count, current churn rate, average engagement
+     score, and number of high-risk users.
+     Includes a USER LOOKUP form where any logged-in user
+     can search a user by ID to view their churn score and
+     recent engagement metrics.
+     Also displays a Top 10 High-Risk Users table.
+   CRUD Operations Available:
+     - Data Scientist: READ (search user, view churn score)
+     - Admin:          READ (same as above + full panel access)
+     - Product Analyst: READ (aggregated metrics only)
+
+2. data_scientist.html — Data Scientist Workspace
+   URL: /irss/data_scientist.html
+   Description:
+     Restricted to Data Scientists. Provides dataset
+     extraction filters (date range, country, subscription
+     type, experiment group), feature distribution histograms
+     for the ENGAGEMENT_SNAPSHOT table, model performance
+     metrics (ROC-AUC, PR-AUC, Precision@10%, Recall@10%),
+     and feature importance rankings from MODEL_PREDICTION.
+   CRUD Operations Available:
+     - Data Scientist: READ only
+       * SELECT on USER, SESSION, EVENT_LOG,
+         ENGAGEMENT_SNAPSHOT, CHURN_LABEL, MODEL_PREDICTION,
+         EXPERIMENT_ASSIGNMENT
+       * Generate + export modeling datasets (CSV download)
+     - Admin:          READ (same access as Data Scientist)
+     - Product Analyst: NO ACCESS (redirected to dashboard)
+
+3. dashboard.html — Product / Growth Dashboard
+   URL: /irss/dashboard.html
+   Description:
+     Provides aggregated churn analytics for decision-makers.
+     Displays churn rate broken down by country, subscription
+     tier, and acquisition channel (bar charts). Includes an
+     Intervention Targeting module showing high-risk user
+     counts, a threshold slider, and projected recall and
+     precision. Also includes a Retention Campaign Simulator
+     estimating users retained and projected revenue saved
+     for top-5%, top-10%, and top-20% targeting strategies.
+   CRUD Operations Available:
+     - Product Analyst: READ (aggregated metrics only;
+       no access to individual user PII)
+     - Data Scientist:  READ (same)
+     - Admin:           READ (same)
+
+4. admin.html — Admin Panel
+   URL: /irss/admin.html
+   Description:
+     Restricted to System Administrators. Full CRUD access
+     to all tables. Sections include:
+       * User Management: INSERT new users, UPDATE
+         subscription type, DELETE users.
+       * Event Log Entry: INSERT new events into EVENT_LOG.
+       * Engagement Snapshot Update: INSERT/UPDATE snapshots
+         in ENGAGEMENT_SNAPSHOT for a given user and date.
+       * Model Management: View current model version, upload
+         a new model version entry (INSERT into
+         MODEL_PREDICTION), and activate a model version.
+   CRUD Operations Available:
+     - Admin:          Full CREATE, READ, UPDATE, DELETE
+       * INSERT into USER, EVENT_LOG, ENGAGEMENT_SNAPSHOT,
+         MODEL_PREDICTION, EXPERIMENT_ASSIGNMENT
+       * UPDATE USER (subscription_type), ENGAGEMENT_SNAPSHOT
+       * DELETE USER (cascades to all dependent tables)
+       * SELECT on all tables for verification
+     - Data Scientist: NO ACCESS
+     - Product Analyst: NO ACCESS
+
+---------------------------------------------
+Role Summary Table
+---------------------------------------------
+
+Role               | index | data_scientist | dashboard | admin
+-------------------+-------+----------------+-----------+------
+Data Scientist     | READ  | READ           | READ      | NONE
+System Admin       | READ  | READ           | READ      | FULL
+Product Analyst    | READ  | NONE           | READ      | NONE
+
+---------------------------------------------
+Contribution Statement
+---------------------------------------------
+
+This is a solo project (Team 26, one member).
+100% of all work — including the ER diagram, relational
+schema design, BCNF normalization analysis, HTML/CSS/JS
+interface development, SQL script creation, data generation,
+and deployment — was completed independently by:
+
+    Lemuel Koualao
+    lkoualao@u.rochester.edu
+    Undergraduate, Class of 2028
+    B.S. in Data Science
+    University of Rochester
